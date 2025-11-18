@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUE Score - Assessment Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="card">
+            <div class="text-center">
+                <h1 class="main-title">CUE Score</h1>
+                <p class="subtitle">Discover Your Marketing Readiness</p>
+            </div>
+            <div class="text-center mb-large">
+                <svg class="icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <h2 class="section-title">Ready to Start?</h2>
+                <p class="text-gray">Click below to begin your assessment</p>
+            </div>
+            <button class="btn btn-primary" onclick="showUserDetailsForm()">Start Assessment</button>
+            <div class="version-text" onclick="handleAdminClick(event)">v1.0</div>
+        </div>
+    </div>
+
+    <!-- User Details Form -->
+    <div id="userDetailsScreen" class="screen">
+        <div class="card">
+            <div class="text-center mb-large">
+                <svg class="icon-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <h1 class="main-title">Your Details</h1>
+                <p class="subtitle">Please provide your information before starting</p>
+            </div>
+            <form id="userDetailsForm" onsubmit="submitUserDetails(event)">
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" id="userName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" id="userEmail" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="userPhone" required placeholder="+91 ">
+                </div>
+                <div class="form-group">
+                    <label>LinkedIn Profile URL <span class="required"></span></label>
+                    <input type="url" id="userLinkedIn" placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+                <button type="submit" class="btn btn-primary">Continue to Assessment</button>
+                <button type="button" class="btn btn-secondary" onclick="showScreen('loginScreen')">Back</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <div class="header-section">
+                    <div>
+                        <h1 class="main-title">CUE Score</h1>
+                        <p class="subtitle" id="welcomeText">Welcome!</p>
+                    </div>
+                    <button class="btn btn-logout" onclick="handleLogout()">
+                        <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card stat-purple">
+                        <div class="stat-value" id="questionCount">0</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat-card stat-pink">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Assessments</div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Free</div>
+                    </div>
+                </div>
+
+                <div id="userInfoDisplay" class="user-info-box" style="display: none;"></div>
+
+                <div class="button-group">
+                    <button id="manageQuestionsBtn" class="btn btn-primary"
+                        onclick="showScreen('manageQuestionsScreen')" style="display: none;">
+                        <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Manage Questions
+                    </button>
+                    <button class="btn btn-primary" onclick="startQuiz()">
+                        <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Start Assessment
+                    </button>
+                    <button id="viewResultsBtn" class="btn btn-success" onclick="showScreen('viewResultsScreen')"
+                        style="display: none;">
+                        <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                        View Results
+                    </button>
+                    <button id="qrCodeBtn" class="btn btn-warning" onclick="toggleQRCode()" style="display: none;">
+                        <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="5" height="5"></rect>
+                            <rect x="16" y="3" width="5" height="5"></rect>
+                            <rect x="3" y="16" width="5" height="5"></rect>
+                        </svg>
+                        QR Code
+                    </button>
+                </div>
+
+                <div id="qrCodeSection" class="qr-section" style="display: none;">
+                    <h3>Scan to Access Assessment</h3>
+                    <img id="qrCodeImage" alt="QR Code">
+                    <p class="text-gray">Share this QR code to let others access the assessment!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Questions Screen -->
+    <div id="manageQuestionsScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <button class="back-btn" onclick="showScreen('homeScreen')">
+                    <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    Back to Home
+                </button>
+
+                <h2 class="section-title" id="questionFormTitle">Add New Question</h2>
+
+                <form id="questionForm" onsubmit="saveQuestion(event)">
+                    <div class="form-group">
+                        <label>Question</label>
+                        <input type="text" id="questionText" required placeholder="Enter your question here...">
+                    </div>
+
+                    <div id="optionsContainer">
+                        <!-- Options will be added dynamically -->
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="saveQuestionBtn">Add Question</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn" onclick="cancelEdit()"
+                        style="display: none;">Cancel Edit</button>
+                </form>
+
+                <h3 class="section-title">Your Questions (<span id="totalQuestions">0</span>)</h3>
+                <div id="questionsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <div class="quiz-header">
+                    <div>Question <span id="currentQuestionNum">1</span> of <span id="totalQuestionsNum">0</span></div>
+                    <div>Score: <span id="currentScore">0</span></div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <h3 class="question-text" id="quizQuestionText"></h3>
+
+                <div id="quizOptionsContainer" class="quiz-options"></div>
+
+                <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()" disabled>
+                    Next Question
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+<div id="resultScreen" class="screen">
+    <div class="card result-card text-center">
+        
+        <div class="score-emoji" id="resultEmoji">🎉</div>
+
+        <h2 class="result-title">Assessment Complete!</h2>
+
+        <p class="result-message">Here is your personalized CUE score</p>
+
+        <div class="score-box">
+            <div class="score-value" id="finalScore">0 / 0</div>
+            <div class="score-percentage" id="resultPercentage">0%</div>
+        </div>
+
+        <div class="score-tag" id="scoreTag">Excellent 🚀</div>
+
+        <button class="btn btn-primary" onclick="showScreen('homeScreen')">Back to Home</button>
+    </div>
+</div>
+    <!-- View Results Screen (Admin Only) -->
+    <div id="viewResultsScreen" class="screen">
+        <div class="container-wide">
+            <div class="card">
+                <button class="back-btn" onclick="showScreen('homeScreen')">
+                    <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    Back to Home
+                </button>
+
+                <h2 class="section-title">Assessment Results (<span id="resultsCount">0</span>)</h2>
+
+                <div id="resultsTableContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
